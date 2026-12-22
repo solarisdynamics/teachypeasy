@@ -1,0 +1,43 @@
+{
+  "name": "teachypeasy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tienda de recursos educativos digitales para docentes",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv",
+    "test": "node --experimental-strip-types --test tests/etapa4.test.ts tests/subida.test.ts tests/mercadopago.test.ts tests/mercadopago-orden.test.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "^15.5.29",
+    "react": "^19.1.5",
+    "react-dom": "^19.1.5"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "1.8.4",
+    "@tailwindcss/postcss": "4.1.13",
+    "@types/node": "22.18.6",
+    "@types/react": "19.1.13",
+    "@types/react-dom": "19.1.9",
+    "postcss": "8.5.6",
+    "tailwindcss": "4.1.13",
+    "typescript": "5.9.2",
+    "wrangler": "4.37.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.4": true,
+    "@tailwindcss/oxide@4.1.13": true,
+    "workerd@1.20250913.0": true
+  }
+}

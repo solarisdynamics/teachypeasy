@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "teachypeasy",
+  "main": "./custom-worker.ts",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      // Portadas y muestras con marca de agua. Bucket PÚBLICO.
+      "binding": "PORTADAS",
+      "bucket_name": "teachypeasy-portadas",
+      "remote": true
+    },
+    {
+      // Archivos originales limpios. PRIVADO.
+      "binding": "PRIVADO",
+      "bucket_name": "teachypeasy-privado"
+    }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": {
+    "enabled": true
+  }
+  // Los secretos (SUPABASE_SERVICE_ROLE_KEY) se configuran con
+  // `npx wrangler secret put NOMBRE` o en el panel. Nunca en este archivo.
+}
